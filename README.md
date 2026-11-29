@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shivakumar H — Personal Portfolio
 
-## Getting Started
+A production-quality developer portfolio built with **Next.js**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
-First, run the development server:
+## ✅ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4 |
+| Animation | Framer Motion |
+| Icons | Lucide React |
+| Contact form | Formspree |
+| Deployment | Vercel |
+
+---
+
+## 🚀 Getting Started
+
+### 1. Install dependencies
+
+```bash
+cd portfolio
+npm install
+```
+
+### 2. Configure environment variables
+
+Copy `.env.local` and fill in your Formspree ID:
+
+```bash
+# .env.local
+NEXT_PUBLIC_FORMSPREE_ID=your_form_id_here
+```
+
+**How to get a Formspree ID:**
+1. Sign up at [formspree.io](https://formspree.io) (free)
+2. Create a new form
+3. Copy the form ID from the endpoint URL (e.g. `https://formspree.io/f/abcde123` → ID is `abcde123`)
+
+### 3. Add your profile photo
+
+Replace the placeholder:
+```
+public/profile.jpg
+```
+Recommended: square image, minimum 400×400px.
+
+### 4. Add your resume
+
+Replace the placeholder:
+```
+public/resume.pdf
+```
+
+### 5. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Build & Deploy
 
-## Learn More
+### Production build
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm run start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Push this project to a GitHub repository
+2. Go to [vercel.com](https://vercel.com) → Import Project
+3. Set your environment variable `NEXT_PUBLIC_FORMSPREE_ID` in Vercel project settings
+4. Vercel auto-deploys on every push to `main`
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🗂 Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+portfolio/
+├── app/
+│   ├── components/
+│   │   ├── Navbar.tsx        # Responsive sticky navigation
+│   │   ├── Hero.tsx          # Hero section with profile image
+│   │   ├── About.tsx         # About me section
+│   │   ├── Skills.tsx        # Technical skills grid
+│   │   ├── Projects.tsx      # Featured project cards
+│   │   ├── Experience.tsx    # Internship timeline
+│   │   ├── GitHubSection.tsx # Live GitHub repos + fallback
+│   │   ├── Contact.tsx       # Contact form + Formspree
+│   │   └── Footer.tsx        # Footer with links
+│   ├── globals.css           # Global styles & design tokens
+│   ├── layout.tsx            # Root layout + SEO metadata
+│   └── page.tsx              # Main page composition
+├── public/
+│   ├── profile.jpg           # ← Replace with your photo
+│   └── resume.pdf            # ← Replace with your actual PDF
+├── .env.local                # Environment variables (not committed)
+└── README.md
+```
+
+---
+
+## 🎨 Updating Content
+
+All content is in the component files — no CMS needed.
+
+| What to update | File |
+|----------------|------|
+| Personal info, tagline | `app/components/Hero.tsx` |
+| About text | `app/components/About.tsx` |
+| Skills | `app/components/Skills.tsx` |
+| Projects | `app/components/Projects.tsx` |
+| Internship | `app/components/Experience.tsx` |
+| Social links | `app/components/Footer.tsx` |
+| SEO metadata | `app/layout.tsx` |
+
+---
+
+## 📄 License
+
+Personal portfolio — all rights reserved by Shivakumar H.
